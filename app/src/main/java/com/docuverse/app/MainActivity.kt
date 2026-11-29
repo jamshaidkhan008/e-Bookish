@@ -3882,7 +3882,6 @@ class MainActivity : ComponentActivity() {
 
                                 Surface(
                                     modifier = Modifier
-                                        .align(Alignment.TopStart)
                                         .fillMaxHeight()
                                         .width(300.dp),
                                     color = VioletBarColor,
