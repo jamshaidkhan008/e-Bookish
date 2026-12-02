@@ -3991,7 +3991,6 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-}
 
 private fun drawerIconFor(sec: ReadEraSection): String {
     return when (sec) {
