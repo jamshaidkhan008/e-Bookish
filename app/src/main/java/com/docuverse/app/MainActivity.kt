@@ -3874,11 +3874,15 @@ class MainActivity : ComponentActivity() {
                                 BackHandler { showDrawer = false }
 
                                 Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(ComposeColor(0x99000000))
-                                        .clickable { showDrawer = false }
-                                )
+    modifier = Modifier.fillMaxSize(),
+    contentAlignment = Alignment.TopStart
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ComposeColor(0x99000000))
+            .clickable { showDrawer = false }
+    )
 
                                 Surface(
                                     modifier = Modifier
@@ -3976,8 +3980,10 @@ class MainActivity : ComponentActivity() {
                                                 color = VioletBarText
                                             )
                                         }
+                                        }
                                     }
                                 }
+                            }
                             }
                         }
                     }
