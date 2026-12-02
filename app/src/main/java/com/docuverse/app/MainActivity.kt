@@ -95,6 +95,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -3137,7 +3138,7 @@ class MainActivity : ComponentActivity() {
                                             modifier = Modifier.weight(1f)
                                         ) {
                                             OutlinedButton(
-                                                onClick = { showDrawer = !showDrawer },
+                                                onClick = { showDrawer = true },
                                                 shape = RoundedCornerShape(12.dp),
                                                 border = BorderStroke(1.dp, VioletAccentBright.copy(alpha = 0.65f)),
                                                 colors = ButtonDefaults.outlinedButtonColors(
@@ -3874,20 +3875,23 @@ class MainActivity : ComponentActivity() {
                                 BackHandler { showDrawer = false }
 
                                 Box(
-    modifier = Modifier.fillMaxSize(),
+    modifier = Modifier
+    .fillMaxSize()
+    .zIndex(10f),
     contentAlignment = Alignment.TopStart
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ComposeColor(0x99000000))
-            .clickable { showDrawer = false }
-    )
+    modifier = Modifier
+        .fillMaxSize()
+        .background(ComposeColor(0x99000000))
+        .clickable { showDrawer = false }
+) {}
 
                                 Surface(
                                     modifier = Modifier
                                         .fillMaxHeight()
-                                        .width(300.dp),
+                                        .width(300.dp)
+                                        .zIndex(11f),
                                     color = VioletBarColor,
                                     shadowElevation = 12.dp
                                 ) {
@@ -4008,7 +4012,6 @@ private fun drawerIconFor(sec: ReadEraSection): String {
         ReadEraSection.TRASH -> "TRASH"
         ReadEraSection.SETTINGS -> "SETTINGS"
     }
-}
 }
 
 // ---------------------------------------------------------------------------
