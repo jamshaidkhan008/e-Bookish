@@ -4013,6 +4013,7 @@ private fun drawerIconFor(sec: ReadEraSection): String {
         ReadEraSection.SETTINGS -> "SETTINGS"
     }
 }
+}
 
 // ---------------------------------------------------------------------------
 // Persistence helpers (SharedPreferences-backed JSON)
