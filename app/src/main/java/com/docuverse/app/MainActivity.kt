@@ -118,6 +118,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -3871,7 +3873,10 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
 
-                            if (showDrawer) {
+                            if (showDrawer) Dialog(
+    onDismissRequest = { showDrawer = false },
+    properties = DialogProperties(usePlatformDefaultWidth = false)
+) {
                                 BackHandler { showDrawer = false }
 
                                 Box(
